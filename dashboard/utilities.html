@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe Stack Utilities</title>
+  <link rel="stylesheet" href="assets/vendor/quill.snow.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>ユーティリティ専用ビュー</h1>
+    <p>メモ、ログ追尾、marimo、API Docs をフルサイズで確認できます。Docker ダッシュボードと同じショートカットが使えます。</p>
+  </header>
+  <main class="grid grid--single">
+    <section class="tile" aria-label="ユーティリティ">
+      <div class="tile__header">
+        <div class="tile__header-row">
+          <h2>ユーティリティ</h2>
+          <div class="tile__header-buttons">
+            <a href="/index.html" rel="noreferrer noopener">ダッシュボード全体を開く</a>
+            <div class="tile__actions tile__actions--notes" data-actions-for="notes">
+              <button id="clear-notes" type="button" title="メモをクリア">クリア</button>
+              <button id="download-notes" type="button" title="メモをダウンロード">ダウンロード</button>
+            </div>
+          </div>
+        </div>
+        <div class="tile__tabs" role="tablist">
+          <button type="button" class="tile__tab" data-aux-target="notes" role="tab" aria-selected="true">メモ</button>
+          <button type="button" class="tile__tab" data-aux-target="logs" role="tab" aria-selected="false">ログ</button>
+          <button type="button" class="tile__tab" data-aux-target="marimo" role="tab" aria-selected="false">marimo</button>
+          <button type="button" class="tile__tab" data-aux-target="docs" role="tab" aria-selected="false">API Docs</button>
+        </div>
+      </div>
+      <div class="tile__content">
+        <div class="aux aux--notes" data-mode="notes">
+          <div id="notes-editor" class="notes__editor" aria-label="メモ入力欄"></div>
+          <label class="notes__hint">ブラウザのローカルストレージに自動保存されます</label>
+        </div>
+        <div class="aux aux--logs" data-mode="logs" hidden>
+          <div class="logs__controls">
+            <label class="visually-hidden" for="logs-service">ログ種別</label>
+            <select id="logs-service">
+              <option value="frontend">フロントエンド</option>
+              <option value="backend">バックエンド</option>
+              <option value="marimo">marimo</option>
+            </select>
+            <label class="visually-hidden" for="logs-tail">取得行数</label>
+            <select id="logs-tail">
+              <option value="200">200 行</option>
+              <option value="500">500 行</option>
+              <option value="1000">1000 行</option>
+            </select>
+            <label class="logs__autorefresh" for="logs-auto-refresh">
+              <input id="logs-auto-refresh" type="checkbox" />
+              自動更新
+            </label>
+            <button id="logs-refresh" type="button">更新</button>
+          </div>
+          <p class="logs__hint">docker compose で動作中のフロントエンド／バックエンド／marimo のログを追尾します（リポジトリ直下の <code>.logs/*.log</code>）。</p>
+          <pre id="logs-output" class="logs__output" role="log" aria-live="polite"></pre>
+          <p id="logs-status" class="logs__status" aria-live="polite"></p>
+        </div>
+        <iframe class="aux aux--iframe" data-mode="marimo" src="/marimo/" title="marimo" loading="lazy" hidden></iframe>
+        <iframe class="aux aux--iframe" data-mode="docs" src="/api-docs.html" title="API Docs" loading="lazy" hidden></iframe>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <small>ホットキー: Ctrl+Shift+Alt+D でフルスクリーン切替</small>
+  </footer>
+  <script src="assets/vendor/quill.min.js"></script>
+  <script src="assets/dashboard.js" type="module"></script>
+</body>
+</html>

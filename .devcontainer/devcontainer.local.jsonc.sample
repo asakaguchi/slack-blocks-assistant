@@ -1,0 +1,18 @@
+{
+  // Local overrides for Dev Container (not committed)
+  // Rename to: .devcontainer/devcontainer.local.json
+  "containerEnv": {
+    // Disable secure firewall (default is true)
+    // "SECURE_MODE": "false",
+
+    // Additional allowlist (comma/space-separated or CIDR)
+    // Example for private registries or mirrors:
+    // "ADDITIONAL_ALLOWED_DOMAINS": "nexus.company.com, artifactory.internal.net"
+
+    // Example for Context7 MCP server:
+    "ADDITIONAL_ALLOWED_DOMAINS": "mcp.context7.com, context7.com"
+
+    // Note: Playwright MCP works locally and doesn't require additional domains
+    // It accesses only the URLs you explicitly specify in your commands
+  }
+}
